@@ -1,0 +1,14 @@
+{
+  "build": "175392",
+  "commit": "1370dd18c4ae87b9386b4624d6c686b2c884b9db",
+  "short_sha": "1370dd1",
+  "message": "Merge pull request #2 from bhima-novelvista/b1",
+  "author": "Bhimashankar",
+  "branch": "main",
+  "repo": "bhima-novelvista/n8n-cicd-demo",
+  "commit_url": "https://github.com/bhima-novelvista/n8n-cicd-demo/commit/1370dd18c4ae87b9386b4624d6c686b2c884b9db",
+  "deployed_at": "2026-12-01T11:40:51.295Z",
+  "checks": "12/12 passed",
+  "pipeline": "n8n",
+  "dashboard_url": "https://n8n.novelvista.com/webhook/cicd/dashboard"
+}
