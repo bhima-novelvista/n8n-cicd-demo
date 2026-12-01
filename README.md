@@ -43,3 +43,6 @@ Each run appears on the n8n pipeline dashboard, and the commit gets an `n8n / ci
 - **Skip the pipeline:** put `[skip ci]` in the commit message.
 
 Do not commit a file called `build-info.json`; the pipeline creates it on the `gh-pages` branch.
+
+
+--By Bhimashankar
