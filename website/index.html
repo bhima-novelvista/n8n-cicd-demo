@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CI/CD Demo · Built and shipped by n8n</title>
+  <meta name="description" content="A small static site that n8n tests and deploys to GitHub Pages on every push.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="Pipeline logo" width="36" height="36">
+        <span>CI/CD Demo</span>
+      </a>
+      <nav class="nav">
+        <a href="#how">How it ships</a>
+        <a href="#whats-new">What's new</a>
+        <a href="#try-it">Try it</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Version <span id="hero-version">local preview</span></p>
+        <h1>Hello from the pipeline</h1>
+        <p class="lead">
+          Every time someone pushes to <code>main</code>, an n8n workflow checks out this site,
+          runs its tests and, only if they pass, publishes it to GitHub Pages.
+          You are looking at the result.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#try-it">Make a change</a>
+          <a class="button ghost" id="dashboard-link" href="#how">Open the pipeline dashboard</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="wrap">
+        <h2>How this page got here</h2>
+        <ol class="pipeline">
+          <li class="stage">
+            <span class="stage-num">1</span>
+            <h3>Push</h3>
+            <p>You commit a change and push it to the <code>main</code> branch on GitHub.</p>
+          </li>
+          <li class="stage">
+            <span class="stage-num">2</span>
+            <h3>Test</h3>
+            <p>GitHub calls the n8n webhook. n8n downloads the files and runs the checks: page structure, links, images, CSS and size.</p>
+          </li>
+          <li class="stage">
+            <span class="stage-num">3</span>
+            <h3>Deploy</h3>
+            <p>If every check passes, n8n moves the <code>gh-pages</code> branch to the tested commit and writes <code>build-info.json</code>.</p>
+          </li>
+          <li class="stage">
+            <span class="stage-num">4</span>
+            <h3>Verify</h3>
+            <p>n8n waits for GitHub Pages, reads the live site and marks the commit green on GitHub.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="whats-new" class="section alt">
+      <div class="wrap">
+        <h2>What's new</h2>
+        <ul class="changelog">
+          <li>
+            <span class="tag">v1.0</span>
+            First release of the demo site, deployed by the n8n CI/CD workflow.
+          </li>
+          <li>
+            <span class="tag">next</span>
+            Add your own line here, push it, and watch it appear in about two minutes.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="try-it" class="section">
+      <div class="wrap">
+        <h2>Try it</h2>
+      </div>
+      <div class="wrap two-col">
+        <div class="card">
+          <h3>See a green build</h3>
+          <p>Open <code>style.css</code> and change <code>--accent</code> to another colour, for example <code>#4fd1c5</code>. Commit and push. The dashboard shows the run, and this page changes colour once it goes live.</p>
+        </div>
+        <div class="card warn">
+          <h3>See a red build</h3>
+          <p>Link to a page that does not exist, for example <code>&lt;a href="missing.html"&gt;</code>, or remove an image's <code>alt</code> text. Push it. The tests fail, the commit turns red and the live site stays on the last good version.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="build-info" id="build-info">
+        <span class="dot" id="build-dot"></span>
+        <span id="build-text">Local preview: this copy was not deployed by the pipeline.</span>
+      </div>
+      <p class="small">Built and shipped by an n8n workflow · Hosted on GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
